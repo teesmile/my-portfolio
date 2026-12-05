@@ -16,6 +16,10 @@ export type Project = {
   year: string;
   tech: string[];
   link: string;
+  /** Set when `link` is a store listing rather than a website, e.g.
+   *  "Microsoft Store". The case study's buttons then name the store
+   *  instead of the host. */
+  store?: string;
   /** The repository itself, never the profile. Omit it when a project has no
    *  public repo — the card hides the "Source" link rather than linking to
    *  something that is not the source. */
@@ -103,6 +107,55 @@ const projects: Project[] = [
       auth: "None: no accounts, no cookies and no analytics.",
       hosting:
         "A static export on Vercel with strict security headers, including a content security policy. CI runs the pipeline's tests on INEC's PDFs, unit, browser and accessibility tests, a page-size budget and Lighthouse. A daily job checks INEC's sources and opens an issue when anything changes.",
+    },
+  },
+  {
+    /* A Windows desktop app, live in the Microsoft Store since December
+       2026. Every fact is from its private repo (teesmile/teeview at
+       aec667e, v6.4: teeview.py, windows/ and the CI workflow), checked on
+       5 Dec 2026, and from the Store listing. No repo link: the source
+       stays private because the Store version is a commercial app. The
+       preview is a frame of the running app in Split view, not a page
+       capture, so scripts/capture.mjs leaves it alone. */
+    id: 6,
+    slug: "teeview",
+    preview: "/work/teeview.webp",
+    title: "TeeView",
+    status: "Live",
+    seo: {
+      title: "TeeView, an image comparison app for Windows",
+      description:
+        "A Windows app in the Microsoft Store for rating AI images: flip A and B in place, or set them side by side under one linked zoom and map every changed pixel.",
+    },
+    updated: "2026-12-05",
+    description:
+      "A desktop app for comparing two images, built for the A/B rating work I do on AI image models: flip between A and B in place, set them side by side under one linked zoom, bring up a reference image or map every pixel that changed. It started on my Ubuntu machine, where it still runs, and now ships on Windows through the Microsoft Store.",
+    role: "Design, build and Store release",
+    year: "2026",
+    tech: ["Python", "PySide6", "C", "C++/WinRT", "MSIX", "NSIS", "GitHub Actions"],
+    link: "https://apps.microsoft.com/detail/9P2GB3SK8KTH",
+    store: "Microsoft Store",
+    highlights: [
+      "Flip between A and B in the same spot with the space bar, or on a timer from every 0.1 s to every 3 s; every other action has a key too, and H lists them all",
+      "Split puts A and B side by side under one zoom: zoom into a detail in A and B follows, while a ghost pointer marks the same spot on the other side",
+      "A difference map paints every pixel that differs by more than a threshold in red and boxes each region that changed, with the share of changed pixels in its label",
+      "Opens a rating task the way it arrives: two images, two plus a reference, a task folder or an empty window with slots to drop images on",
+      "Shows images the way a browser would: EXIF rotation is applied, and wide-gamut colour such as Display P3 is converted to sRGB",
+    ],
+    hard: [
+      "Partner Center won't accept a subscription add-on until its app is published, and a reviewer can't test an app locked behind a subscription that doesn't exist yet. So TeeView went through certification fully open, and at every launch it checks whether the subscription is on sale yet; the day it is, the same build starts asking for it, with no new release.",
+      "The Store's licensing API is WinRT, made for C# and C++ apps, and TeeView is Python. A small C++/WinRT library makes the calls and hands each answer back as JSON through a ctypes callback, and a Qt signal carries it from the Store's thread to the window's.",
+      "I work on Ubuntu, so most of the Windows build runs on Linux: it downloads a Windows build of Python and the Qt wheels, each pinned by SHA-256, then cross-compiles the launcher and builds the classic installer. Only the last steps need Windows, so on every push to main a Windows Server 2025 runner builds the Store library, packs the MSIX, installs a test-signed copy and screenshots it opening two images.",
+      "Started the usual way, a Python app shows up on Windows as python.exe, with Python's icon on the taskbar. TeeView.exe is a small C program that runs Python inside its own process, so the taskbar and Task Manager both show TeeView, with its own icon.",
+      "The difference map runs on Qt's own blend modes, with no NumPy: a Difference pass gives |A - B| for every channel, and a few more passes take off the threshold and turn whatever is left into a white mask. Boxes come from a copy of that mask no bigger than 192 pixels on a side, where changed spots within two cells of each other join one region.",
+    ],
+    architecture: {
+      dataModel:
+        "No database and no account. Images are read from disk and never uploaded, and the few preferences it keeps, like scroll direction, sit in Qt's QSettings on the user's machine.",
+      api: "None of its own. The Store version reaches the Microsoft Store's licensing API through a C++/WinRT library, loaded from Python with ctypes.",
+      auth: "None of its own. Microsoft accounts and payments stay with the Microsoft Store.",
+      hosting:
+        "The Microsoft Store distributes the MSIX package and signs it after certification. GitHub Actions builds and tests every push to main, on Ubuntu and on Windows Server 2025.",
     },
   },
   {

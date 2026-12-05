@@ -120,10 +120,13 @@ export default async function CaseStudyPage({ params }: Params) {
               {/* A live project's address, right under the opening paragraph so
                   it is the first action on a phone, not only in the aside. A
                   plain link in the same tab, followed by crawlers: no
-                  target, no rel. */}
+                  target, no rel. A store listing names the store, since its
+                  host says nothing about the project. */}
               {project.status === "Live" ? (
                 <div data-reveal="" className="mt-6 max-sm:flex max-sm:justify-center">
-                  <ButtonLink href={project.link}>Visit {new URL(project.link).host}</ButtonLink>
+                  <ButtonLink href={project.link}>
+                    {project.store ? `Get it from the ${project.store}` : `Visit ${new URL(project.link).host}`}
+                  </ButtonLink>
                 </div>
               ) : null}
 
@@ -191,7 +194,7 @@ export default async function CaseStudyPage({ params }: Params) {
 
               <div className="mt-8 flex flex-wrap items-center gap-3 max-sm:justify-center">
                 <ButtonLink href={project.link} external>
-                  Open the live project
+                  {project.store ? `Open the ${project.store} listing` : "Open the live project"}
                   <ExternalLinkIcon className="h-3.5 w-3.5" />
                 </ButtonLink>
                 {project.repo ? (
