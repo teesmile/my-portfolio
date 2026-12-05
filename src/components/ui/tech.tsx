@@ -3,6 +3,7 @@ import {
   siJavascript, siLinux, siNextdotjs, siNodedotjs, siPnpm, siPython, siReact,
   siPostgresql, siSupabase, siTailwindcss, siTypescript, siVercel, siVite,
   siFarcaster, siGooglegemini, siReplicate, siGithubactions,
+  siQt, siC, siCplusplus, siNsis,
 } from "simple-icons";
 import { cn } from "@/lib/utils";
 import { neynar, type BrandIcon } from "./brand-icons";
@@ -23,6 +24,9 @@ const icons: Record<string, Icon> = {
   "Farcaster": siFarcaster, "Farcaster Mini App SDK": siFarcaster, "Gemini": siGooglegemini,
   "Replicate": siReplicate, "Vercel Blob": siVercel,
   "Neynar": neynar, "Neynar API": neynar,
+  /* PySide6 is Qt's own Python binding, so it wears the Qt mark. MSIX has no
+     mark in simple-icons and stays a text chip. */
+  "PySide6": siQt, "C": siC, "C++/WinRT": siCplusplus, "NSIS": siNsis,
 };
 
 function luminance(hex: string) {

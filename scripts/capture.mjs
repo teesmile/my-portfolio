@@ -191,8 +191,11 @@ async function capture(target) {
 /* Projects whose preview is captured by hand. Roasted's result card exists
    only after a live roast (three paid APIs, a different result each time),
    so an automatic capture would freeze its splash or empty form, and would
-   overwrite the real result card in public/work/roasted.webp. */
-const HAND_CAPTURED = new Set(["roasted"]);
+   overwrite the real result card in public/work/roasted.webp. TeeView is a
+   Windows desktop app: its link is its Microsoft Store listing, so a
+   capture would show the Store page, not the app. Its preview is a frame
+   of the running app at 1440x900. */
+const HAND_CAPTURED = new Set(["roasted", "teeview"]);
 
 const list = (await targets()).filter(({ slug }) => {
   if (!HAND_CAPTURED.has(slug)) return true;
