@@ -65,7 +65,8 @@ const projects: Project[] = [
        sitemap on 14 Nov 2026, launch day. No party or candidate is named
        here or anywhere on this site. Nothing is
        claimed that the notes keep open: no real-device timing, no results,
-       no "no ads". */
+       no "no ads". No repo link while the source is private: it goes back
+       in when teesmile/whos-on-my-ballot is public again. */
     id: 5,
     slug: "whos-on-my-ballot",
     preview: "/work/whos-on-my-ballot.webp",
@@ -83,7 +84,6 @@ const projects: Project[] = [
     year: "2026",
     tech: ["Next.js", "TypeScript", "Python", "pdfplumber", "esbuild", "Playwright", "Vercel"],
     link: "https://whosonmyballot.ng",
-    repo: "https://github.com/teesmile/whos-on-my-ballot",
     highlights: [
       "More than 27,000 static pages (27,631 in the live build), generated from INEC's published candidate lists by a Python pipeline",
       "Three ways to find a ballot: the code printed on a voter's card, a search by polling-unit name or landmark, or browsing state, LGA, ward and polling unit, which works with JavaScript off",
