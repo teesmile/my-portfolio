@@ -82,3 +82,13 @@ for (const { width, mobile, margin } of WORDMARK_CASES) {
     });
   }
 }
+
+/** The pages are built ahead, and the year beside the © is still the year it
+    is: the clock is set years on, and every page follows. */
+test("the year in the footer is the year it is, not the year of the build", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2031-01-01T09:00:00"));
+  for (const path of ["/", "/work", "/about"]) {
+    await page.goto(path);
+    await expect(page.locator("footer p").first(), path).toHaveText(/^© 2031 /);
+  }
+});

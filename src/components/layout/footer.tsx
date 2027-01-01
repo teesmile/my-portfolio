@@ -1,6 +1,7 @@
 import { siGithub, siX } from "simple-icons";
 import { portfolioConfig } from "@/config/site";
 import { linkedin, type BrandIcon } from "@/components/ui/brand-icons";
+import { Year } from "@/components/ui/year";
 import { wordmark } from "@/components/layout/wordmark";
 
 /* The three profiles as marks only. GitHub and X are simple-icons; LinkedIn
@@ -17,7 +18,7 @@ export default function Footer() {
           copyright first either way; the column is reversed on phones. */}
       <div className="mx-auto flex max-w-(--container-view) flex-col-reverse items-center gap-4 text-center text-2xs text-muted sm:flex-row sm:justify-between sm:gap-6 sm:text-left">
         <p>
-          &copy; {new Date().getFullYear()} {portfolioConfig.name}
+          &copy; <Year built={new Date().getFullYear()} /> {portfolioConfig.name}
         </p>
         {/* The last mark's 44px box ends 12px past its glyph, so from sm up
             the row hangs that far past the container's edge and the glyph
