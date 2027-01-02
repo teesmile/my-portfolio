@@ -29,7 +29,7 @@ type Card = {
 export default function SelectedWork() {
   const { evaluation, projects } = portfolioConfig;
   const ballot = projects.find((project) => project.slug === "whos-on-my-ballot")!;
-  const todo = projects.find((project) => project.slug === "todo-app")!;
+  const juryside = projects.find((project) => project.slug === "juryside")!;
   /* Newest first; on a tie the config order stands (Array sort is stable). */
   const newest = [...published].sort((a, b) => Date.parse(b.published) - Date.parse(a.published));
   const latest = newest[0];
@@ -61,18 +61,17 @@ export default function SelectedWork() {
       preview: <RenalLoop />,
     },
     {
-      href: `/work/${todo.slug}` as Route,
-      meta: `${todo.year} · ${todo.role}`,
-      title: todo.title,
-      line: "A local-first task list, built for a phone.",
-      /* The phone capture from the app's own README: the app is built
-         for a phone first, so that is the honest picture of it. A column
-         in the frame, cropped from the top. */
+      href: `/work/${juryside.slug}` as Route,
+      meta: `${juryside.status ?? juryside.year} · ${juryside.role}`,
+      title: juryside.title,
+      line: "Pick between two real things before you see the name, then say whether you would still take it.",
+      /* On a phone, where most people open it. A column in the frame, cropped
+         from the top, as the todo app stood here before. */
       preview: (
         <div className="absolute inset-y-0 left-1/2 w-[46%] -translate-x-1/2 border-x border-line">
           <Image
-            src="/work/todo-app-phone.webp"
-            alt={`${todo.title} on a phone: a greeting, search, filters and the Order switch, then the newest tasks`}
+            src="/work/juryside-phone.webp"
+            alt={`${juryside.title} on a phone: a blue cloth with the words "Would you still pick it without the name?"`}
             fill
             sizes="(min-width: 1024px) 10vw, (min-width: 768px) 21vw, 46vw"
             loading="lazy"

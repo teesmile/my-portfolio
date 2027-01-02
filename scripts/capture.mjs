@@ -194,8 +194,9 @@ async function capture(target) {
    overwrite the real result card in public/work/roasted.webp. TeeView is a
    Windows desktop app: its link is its Microsoft Store listing, so a
    capture would show the Store page, not the app. Its preview is a frame
-   of the running app at 1440x900. */
-const HAND_CAPTURED = new Set(["roasted", "teeview"]);
+   of the running app at 1440x900. Juryside draws its cloth only where
+   there is a graphics chip, and headless Chromium has none. */
+const HAND_CAPTURED = new Set(["roasted", "teeview", "juryside"]);
 
 const list = (await targets()).filter(({ slug }) => {
   if (!HAND_CAPTURED.has(slug)) return true;

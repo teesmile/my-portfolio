@@ -9,7 +9,7 @@ import Reveals from "@/components/layout/reveals";
 export const metadata: Metadata = pageMetadata({
   title: "Full-stack projects and AI evaluation",
   description:
-    "Case studies from a full-stack developer: a voter information site for Nigeria's 2027 elections, an offline-first app with sync, and an AI-agent benchmark.",
+    "Case studies from a full-stack developer: a voter guide for Nigeria's 2027 elections, a blind comparison site, a Windows app and an AI-agent benchmark.",
   path: "/work",
 });
 

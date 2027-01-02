@@ -327,12 +327,23 @@ export const resumeContent = {
       caseStudy: 'https://anthonyugwuja.dev/work/renal-dosing-task',
       place: { default: 1, ai: 0 } as Placement,
     },
+    /* From teesmile/blindside at 35e772b and the live site, 2 Jan 2027.
+       Nothing about visitors or money. */
+    {
+      name: 'Juryside (live since January 2027), juryside.com',
+      line: 'Built a blind comparison site on Cloudflare Workers, with its own database, sign-in by email, file uploads and a cloth simulated in WebGL.',
+      caseStudy: 'https://anthonyugwuja.dev/work/juryside',
+      url: 'https://juryside.com',
+      place: { default: 2 } as Placement,
+    },
     {
       name: 'Todo App',
       line: 'Built a local-first task list that works offline and syncs across devices via Google sign-in.',
       caseStudy: 'https://anthonyugwuja.dev/work/todo-app',
       url: 'https://todo.anthonyugwuja.dev',
-      place: { default: 2 } as Placement,
+      /* Off since Juryside took its place (owner, 31 Dec 2026). It stays on
+         /work. */
+      place: {} as Placement,
     },
     {
       name: 'Roasted',

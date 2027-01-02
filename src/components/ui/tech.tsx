@@ -3,7 +3,7 @@ import {
   siJavascript, siLinux, siNextdotjs, siNodedotjs, siPnpm, siPython, siReact,
   siPostgresql, siSupabase, siTailwindcss, siTypescript, siVercel, siVite,
   siFarcaster, siGooglegemini, siReplicate, siGithubactions,
-  siQt, siC, siCplusplus, siNsis,
+  siQt, siC, siCplusplus, siNsis, siReactrouter, siWebgl, siCloudflareworkers, siOpengl,
 } from "simple-icons";
 import { cn } from "@/lib/utils";
 import { neynar, type BrandIcon } from "./brand-icons";
@@ -26,6 +26,7 @@ const icons: Record<string, Icon> = {
   "Neynar": neynar, "Neynar API": neynar,
   /* PySide6 is Qt's own Python binding, so it wears the Qt mark. MSIX has no
      mark in simple-icons and stays a text chip. */
+  "React Router": siReactrouter, "WebGL": siWebgl, "GLSL": siOpengl, "Cloudflare Workers": siCloudflareworkers,
   "PySide6": siQt, "C": siC, "C++/WinRT": siCplusplus, "NSIS": siNsis,
 };
 

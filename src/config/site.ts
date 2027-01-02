@@ -77,7 +77,7 @@ const projects: Project[] = [
       description:
         "Most voters think only about the presidential race, but governors, senators, House and State Assembly members matter as much. Every candidate in every race at your polling unit, live at whosonmyballot.ng: 27,000+ pages from INEC's candidate lists.",
     },
-    updated: "2026-11-14",
+    updated: "2027-01-02",
     description:
       "A free voter guide for Nigeria's 2027 elections. Most voters think only about the presidential race, but the governors, senators, House of Representatives members and State Assembly members on the same ballot matter as much. A voter says where they will vote and sees every candidate in every race at that polling unit, side by side, from INEC's published candidate lists.",
     role: "Design, data pipeline and build",
@@ -85,7 +85,7 @@ const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "Python", "pdfplumber", "esbuild", "Playwright", "Vercel"],
     link: "https://whosonmyballot.ng",
     highlights: [
-      "More than 27,000 static pages (27,631 in the live build), generated from INEC's published candidate lists by a Python pipeline",
+      "More than 27,000 static pages, generated from INEC's published candidate lists by a Python pipeline",
       "Three ways to find a ballot: the code printed on a voter's card, a search by polling-unit name or landmark, or browsing state, LGA, ward and polling unit, which works with JavaScript off",
       "The lookup runs in the browser across 177,299 polling units from INEC's polling-unit locator: one file per state, fetched after the state is picked, and nothing typed is sent or stored",
       "HTML without the framework: Next.js renders every page at build time, then the build removes its runtime and adds one module of about 2 KB gzipped, and fails if any framework script is left",
@@ -107,6 +107,55 @@ const projects: Project[] = [
       auth: "None: no accounts, no cookies and no analytics.",
       hosting:
         "A static export on Vercel with strict security headers, including a content security policy. CI runs the pipeline's tests on INEC's PDFs, unit, browser and accessibility tests, a page-size budget and Lighthouse. A daily job checks INEC's sources and opens an issue when anything changes.",
+    },
+  },
+  {
+    /* Second on the Work page and on the front page since 2 Jan 2027, where the
+       todo app was before. Every fact is from its private repo
+       (teesmile/blindside at 35e772b: src/silk, server/, migrations/ and the
+       tests) and from the live site, checked that day: 71 things in seven
+       kinds make 347 pairs. No repo link while the source is private, and
+       nothing is said about visitors, picks or money. The captures are of the
+       live site on a machine with a graphics chip, where the cloth is drawn;
+       scripts/capture.mjs runs without one and would get the still picture. */
+    id: 7,
+    slug: "juryside",
+    preview: "/work/juryside.webp",
+    title: "Juryside",
+    status: "Live",
+    seo: {
+      title: "Juryside, pick between two things before you see the name",
+      description:
+        "Real phones, cars and universities side by side by the same facts, under a cloth until you pick. A full-stack build on Cloudflare Workers and WebGL.",
+    },
+    updated: "2027-01-02",
+    description:
+      "A site where people choose between two things before they know what they are. Phones, cars, universities, dogs or countries stand side by side with the same real figures, each under a cloth. You take one, the cloth comes off, and then you say whether you would still take it now that it has a name. People can also put up two of their own: pictures, videos, sounds or lines of text.",
+    role: "Design and full-stack build",
+    year: "2027",
+    tech: ["React", "React Router", "TypeScript", "Vite", "WebGL", "GLSL", "Cloudflare Workers", "D1", "R2"],
+    link: "https://juryside.com",
+    highlights: [
+      "71 real phones, cars, streaming services, jobs, universities, dogs and countries make 347 pairs, and every page names the sources of its figures",
+      "The one you take stays and the next one comes up against it, so after seven picks at most you have your phone, its name and a link to it",
+      "One pair a day, the same for everybody, and a link picture of its own for every pair in the lists",
+      "Anybody can put up two of their own, ten a month for free: on the site for good, or only for people with the link and deleted after seven days",
+      "Signing in takes an email address and six numbers, no password, and what somebody picked before that comes along",
+      "For people who ask their device for less movement, the cloth fades where it would fall",
+    ],
+    hard: [
+      "A blind test is only blind if the answer isn't in the page. The server sends the figures first, and the names and photos only come back with a pick. Photos are stored under a hash instead of a name, and a test fails if a brand, a breed or a country turns up in anything a browser gets before that.",
+      "The cloth is simulated, not filmed: about 770 lines of TypeScript and GLSL without a 3D library. A net of points hangs from a rail and moves in fixed steps of 1/120 of a second, with the page's own headline printed on it, and it gives way when a mouse passes over it. Without a graphics chip it would hold up the whole page, so the site reads the renderer's name first and shows a still picture there.",
+      "The first screen used to jump when the fonts arrived: 0.138 on Chrome's layout-shift scale on a slow phone. Until they are in, the text now stands in a system font set to the same width and height, and the headline has its final size before any script runs. The score is 0.",
+      "People press twice, and two people press at once. Each pick is a row with the pair and the person as its key, and triggers in the database keep the totals, so a count can't drift from the picks behind it.",
+    ],
+    architecture: {
+      dataModel:
+        "Cloudflare D1, which is SQLite: people, pairs, picks, files and sessions. The site's own pairs live in code. The database brings itself up to date: when a new version starts, each new migration is applied once and as a whole.",
+      api: "One Worker renders the pages with React Router and answers the site's own API. Uploads stream through it into R2 and are handed out in byte ranges, which iPhones need to play a video. Pictures are made smaller in the browser first, and that also drops the place and camera data.",
+      auth: "Six numbers by email, kept as a hash and deleted once they are used. The session is an HttpOnly cookie. Picking needs no account.",
+      hosting:
+        "Cloudflare Workers, with D1, R2 and Email Sending. Every push to main is live about a minute later, and an hourly job deletes the files of pairs whose seven days are over.",
     },
   },
   {
@@ -582,7 +631,7 @@ export const portfolioConfig = {
       "I trained as a pharmacist at the University of Nigeria, Nsukka. I wrote my first code in 2020, partway through the degree, and kept going after it: HTML and CSS first, then JavaScript, then React.",
       "Now I build interfaces in React and TypeScript. In the same week I get paid to read code a model wrote and say exactly what is wrong with it - the bug, why it bites, and the version that works.",
       "The second job changed how I do the first. Read enough confident, broken answers and you stop trusting code that merely looks right. Including your own.",
-      "I am working across the whole stack now. The todo app on the Work page has a database and Google sign-in behind it, and syncs across devices.",
+      "I am working across the whole stack now. Juryside on the Work page has its own database, file storage and sign-in by email, and the todo app there syncs across devices.",
     ],
     aboutStackHeading: "What I work with",
     workHeading: "Things I\u2019ve built, and what each one taught me.",
